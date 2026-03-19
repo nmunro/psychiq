@@ -43,7 +43,7 @@
                         :db (heartbeat-db heartbeat)))
          (manager (heartbeat-manager heartbeat))
          (machine-identity (machine-identity))
-         (json (jojo:to-json
+         (json (encode-object
                 `(("hostname" . ,(uiop:hostname))
                   ("started_at" . ,(timestamp-to-unix (now)))
                   ("pid" . ,(getpid))
@@ -51,8 +51,7 @@
                   ("queues" . ,(remove-duplicates (manager-queues manager)
                                                   :test #'equal
                                                   :from-end t))
-                  ("identity" . ,machine-identity))
-                :from :alist)))
+                  ("identity" . ,machine-identity)))))
     (unwind-protect
          (loop until (heartbeat-stopped-p heartbeat) do
            (handler-case

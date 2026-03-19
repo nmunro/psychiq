@@ -20,7 +20,9 @@
   (:import-from #:psychiq.util.redis
                 #:redis-key)
   (:import-from #:psychiq.util.concurrency
-                #:get-value))
+                #:get-value)
+  (:import-from #:psychiq.coder
+                #:decode-object))
 (in-package :psychiq-test.launcher.manager)
 
 (plan 4)
@@ -98,7 +100,7 @@
                                         (+ (local-time:timestamp-to-unix (local-time:now)) 60)
                                         :limit '(0 . 1))))
                (is (length payloads) 1)
-               (let ((failed-info (jojo:parse (first payloads) :as :alist)))
+               (let ((failed-info (decode-object (first payloads))))
                  (is (aget failed-info "jid") (aget job-info "jid"))
                  (is (aget failed-info "error_class") "COMMON-LISP::SIMPLE-ERROR")
                  (is (aget failed-info "error_message") "Failed")

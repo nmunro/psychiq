@@ -3,7 +3,7 @@
   :author "Eitaro Fukamachi"
   :license "LLGPL"
   :depends-on ("cl-redis"
-               "jonathan"
+               "com.inuoe.jzon"
                "local-time"
                "cl-reexport"
                "bordeaux-threads"
